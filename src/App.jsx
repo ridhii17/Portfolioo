@@ -49,6 +49,14 @@ function SectionHeading({ eyebrow, title, children, number }) {
 }
 
 function Hero({ reduceMotion }) {
+  const [interestIndex, setInterestIndex] = useState(0)
+  const rotatingInterests = ['software development', 'web interfaces', 'artificial intelligence', 'game development']
+  useEffect(() => {
+    if (reduceMotion) return
+    const timer = window.setInterval(() => setInterestIndex(index => (index + 1) % rotatingInterests.length), 2600)
+    return () => window.clearInterval(timer)
+  }, [reduceMotion])
+
   return (
     <section className="hero section-shell" id="home" aria-labelledby="hero-title">
       <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
@@ -66,8 +74,10 @@ function Hero({ reduceMotion }) {
         <motion.p className="hero-tagline" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .32 }}>
           Turning ideas into meaningful digital experiences through <span>code, creativity,</span> and continuous learning.
         </motion.p>
+        <div className="hero-interest"><span>ALWAYS CURIOUS ABOUT</span><motion.span key={rotatingInterests[interestIndex]} initial={reduceMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28 }}>{rotatingInterests[interestIndex]}</motion.span><i aria-hidden="true">✳</i></div>
         <motion.div className="hero-buttons" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .42 }}>
           <a className="button button-primary" href="#projects">Explore my projects <ArrowRight size={16} /></a>
+          <a className="button button-outline" href="/Ridhi-Puri-Resume.pdf" download>Download résumé <Download size={14} /></a>
           <a className="button button-ghost" href="#contact">Let’s connect <ArrowUpRight size={16} /></a>
         </motion.div>
         <motion.div className="hero-social-row" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>
@@ -195,6 +205,8 @@ function Experience() {
 function CodingJourney() {
   const [github, setGithub] = useState(null)
   const [apiStatus, setApiStatus] = useState('loading')
+  const [githubRepos, setGithubRepos] = useState([])
+  const [repoStatus, setRepoStatus] = useState('loading')
   useEffect(() => {
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 5000)
@@ -203,15 +215,21 @@ function CodingJourney() {
       .then(data => { setGithub(data); setApiStatus('ready') })
       .catch(() => setApiStatus('offline'))
       .finally(() => window.clearTimeout(timeout))
+    fetch('https://api.github.com/users/ridhii17/repos?sort=updated&per_page=100', { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } })
+      .then(response => { if (!response.ok) throw new Error('Repositories unavailable'); return response.json() })
+      .then(data => { setGithubRepos(data); setRepoStatus('ready') })
+      .catch(() => setRepoStatus('offline'))
+      .finally(() => window.clearTimeout(timeout))
     return () => { window.clearTimeout(timeout); controller.abort() }
   }, [])
+  const reposByName = new Map(githubRepos.map(repo => [repo.name, repo]))
   return (
     <section className="section-shell coding-section" id="coding">
       <Reveal><SectionHeading number="06" eyebrow="Beyond the portfolio" title={<>Explore my coding journey<span className="heading-dot">.</span></>}>
         My public work and the profiles I’m building next.
       </SectionHeading></Reveal>
       <div className="coding-grid"><Reveal className="github-card"><div className="github-card-top"><span className="github-icon-large"><Github size={25} /></span><span className="live-indicator"><i /> PUBLIC PROFILE</span></div><div className="github-identity"><img src={github?.avatar_url || 'https://github.com/ridhii17.png'} alt="Ridhi Puri GitHub avatar" loading="lazy" /><div><h3>{github?.name || profile.name}</h3><span>@ridhii17</span></div><a className="github-open" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><ArrowUpRight size={18} /></a></div><p>{github?.bio || 'Computer Science Engineering student, learning and building in public.'}</p><div className="github-stats"><div><span>Repositories</span><strong>{apiStatus === 'ready' ? github.public_repos : apiStatus === 'loading' ? '…' : '—'}</strong></div><div><span>Followers</span><strong>{apiStatus === 'ready' ? github.followers : apiStatus === 'loading' ? '…' : '—'}</strong></div><div><span>Location</span><strong>{github?.location || '—'}</strong></div></div><a className="button button-github" href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a><span className="api-note">{apiStatus === 'ready' ? 'Public profile data · GitHub API' : apiStatus === 'offline' ? 'Live stats unavailable right now' : 'Loading live public profile…'}</span></Reveal>
-        <div className="coding-side"><Reveal className="coding-repos"><div className="coding-side-head"><span>RECENT PROJECTS</span><a href={profile.github} target="_blank" rel="noreferrer">View all <ArrowUpRight size={12} /></a></div>{projects.map(project => <a className="repo-row" href={project.repository} key={project.number} target="_blank" rel="noreferrer"><span className="repo-icon"><Code2 size={14} /></span><span className="repo-info"><b>{project.name}</b><small>{project.tags.slice(0, 2).join(' · ')}</small></span><ArrowUpRight size={14} /></a>)}</Reveal>
+        <div className="coding-side"><Reveal className="coding-repos"><div className="coding-side-head"><span>RECENT PROJECTS</span><a href={profile.github} target="_blank" rel="noreferrer">View all <ArrowUpRight size={12} /></a></div>{projects.map(project => { const repo = reposByName.get(project.repository.split('/').pop()); return <a className="repo-row" href={repo?.html_url || project.repository} key={project.number} target="_blank" rel="noreferrer"><span className="repo-icon"><Code2 size={14} /></span><span className="repo-info"><b>{project.name}</b><small>{repoStatus === 'ready' ? `${repo?.language || project.tags[0]} · ${repo?.stargazers_count ?? 0} stars` : project.tags.slice(0, 2).join(' · ')}</small></span><ArrowUpRight size={14} /></a>})}</Reveal>
           <Reveal className="profile-placeholders" delay={90}><div className="coding-side-head"><span>MORE PLACES TO CODE</span><span className="soon-tag">UP NEXT</span></div><div className="placeholder-profile"><span className="leetcode-mark">L</span><span><b>LeetCode</b><small>Profile link to be added</small></span><span className="profile-arrow">↗</span></div><div className="placeholder-profile"><span className="hackerrank-mark">H</span><span><b>HackerRank</b><small>Profile link to be added</small></span><span className="profile-arrow">↗</span></div><div className="achievement-note"><Sparkles size={14} /><span>Coding achievements will show up here when there’s something to celebrate.</span></div></Reveal>
         </div></div>
     </section>

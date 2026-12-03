@@ -92,14 +92,18 @@ button { color: inherit; }
 .role-separator { color: var(--text-faint); font-weight: 400; }
 .hero-tagline { margin: 18px 0 0; max-width: 440px; color: var(--text-soft); font-size: clamp(15px, 1.45vw, 17px); line-height: 1.8; letter-spacing: -.02em; }
 .hero-tagline span { color: var(--text); }
-.hero-buttons { display: flex; align-items: center; gap: 11px; margin-top: 28px; }
+.hero-interest { display: flex; align-items: center; gap: 9px; margin-top: 13px; color: var(--text-soft); font-size: 10px; }
+.hero-interest > span:first-child { color: var(--text-faint); font-size: 7px; font-weight: 620; letter-spacing: .13em; }
+.hero-interest > span:nth-child(2) { color: #c5a9ff; font-weight: 530; }
+.hero-interest > i { color: #8bb4fa; font-size: 10px; font-style: normal; }
+.hero-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .hero-social-row { display: flex; align-items: center; gap: 14px; margin-top: 39px; color: var(--text-faint); font-size: 10px; }
 .hero-social-row > a { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 11px; font-weight: 530; transition: color .2s; }
 .hero-social-row > a:hover { color: var(--purple); }
 .hero-social-row > a svg:last-child { color: var(--text-faint); }
 .social-divider { width: 1px; height: 15px; background: var(--line-strong); }
 .hero-art-wrap { position: relative; display: grid; place-items: center; min-width: 0; perspective: 1200px; }
-.hero-art-glow { position: absolute; inset: 9% 9%; background: radial-gradient(ellipse, rgba(135, 88, 237, .2), rgba(60, 124, 227, .07) 43%, transparent 72%); filter: blur(29px); }
+.hero-art-glow { position: absolute; inset: 9% 9%; background: radial-gradient(ellipse, rgba(135, 88, 237, .2), rgba(60, 124, 227, .07) 43%, transparent 72%); filter: blur(29px); animation: glow-drift 7s ease-in-out infinite alternate; }
 .hero-art { position: relative; width: min(100%, 470px); aspect-ratio: 1 / .94; padding: 20px 23px 17px; border: 1px solid rgba(194, 202, 230, .2); border-radius: 21px; background: linear-gradient(145deg, rgba(26, 33, 54, .88), rgba(13, 18, 32, .92) 75%); box-shadow: 0 35px 90px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06); transform: rotateY(-7deg) rotateX(2deg); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .hero-art:hover { transform: rotateY(-2deg) rotateX(0); }
 .art-topline, .art-footline { display: flex; align-items: center; justify-content: space-between; font-size: 8px; letter-spacing: .17em; color: #78849f; }
@@ -215,6 +219,7 @@ button { color: inherit; }
 
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes cube-turn { to { transform: rotateX(332deg) rotateY(397deg); } }
+@keyframes glow-drift { from { transform: scale(.96); opacity: .72; } to { transform: scale(1.07); opacity: 1; } }
 
 :root[data-theme="light"] .app-shell::before { opacity: .15; }
 :root[data-theme="light"] .hero-art { background: linear-gradient(145deg, rgba(248,247,255,.95), rgba(235,238,250,.96) 75%); box-shadow: 0 35px 90px rgba(62,61,107,.12), inset 0 1px rgba(255,255,255,.7); }

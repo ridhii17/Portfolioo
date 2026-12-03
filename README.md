@@ -20,8 +20,9 @@ npm run preview
 
 ## Update your profile
 
-- **Profile photo:** Copy a square JPG or WebP image to `public/profile.jpg`, then set `"photo": "/profile.jpg"` in `src/data/profile.json`. Leave it blank to keep the initials artwork.
+- **Profile photo:** Copy a square JPG or WebP image to `public/profile.jpg`, then set `"photo": "/profile.jpg"` in `src/data/profile.json`. Leave it blank to use the abstract sphere artwork.
 - **Projects:** Edit `src/data/projects.json`. Add the real repository URL, a verified description, tags, and a `demo` URL only when there is a live demo.
+- **Project previews:** The current previews are CSS-built visual studies, not screenshots from the live projects. Replace the matching `ProjectPreview` in `src/App.jsx` when you have screenshots to add.
 - **Skills:** Edit `src/data/skills.json`. Use the existing categories `Programming`, `Frontend`, `Backend`, and `Tools`.
 - **Profile and links:** Edit `src/data/profile.json` to change the bio, email, education details, GitHub, or LinkedIn URLs. The coding profile card reads public GitHub details from the GitHub API when it is reachable; unavailable stats stay blank.
 - **GitHub repositories:** The coding section reads live language and star data for the four featured repositories from GitHub's public API. The displayed projects and descriptions remain editable in `src/data/projects.json`.
@@ -66,4 +67,5 @@ Register a domain with a registrar, then open **Project Settings → Domains** i
 
 - No LeetCode, HackerRank, certificates, awards, internships, completed coursework, or CGPA were supplied, so those areas use editable placeholders.
 - The To-Do List repository documents HTML, CSS, and JavaScript. The AI Image Generator documents HTML, CSS, and JavaScript. The 3D Cube Game documents Three.js with JavaScript, HTML, and CSS. The personal portfolio repository documents HTML, CSS, and JavaScript.
-- The profile image in the hero is an intentional replaceable placeholder.
+- The hero uses an abstract sphere unless a real profile photo is supplied in `src/data/profile.json`.
+- The project cards keep their previews clearly labeled as visual studies until screenshots are available.

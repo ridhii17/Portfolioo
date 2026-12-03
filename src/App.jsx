@@ -12,6 +12,18 @@ function SocialLink({ href, label, children, className = '' }) {
   return <a className={className} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} aria-label={label}>{children}</a>
 }
 
+function moveHeroSpotlight(event) {
+  if (event.pointerType !== 'mouse') return
+  const bounds = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
+  event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
+}
+
+function resetHeroSpotlight(event) {
+  event.currentTarget.style.removeProperty('--pointer-x')
+  event.currentTarget.style.removeProperty('--pointer-y')
+}
+
 function Header({ theme, onTheme, menuOpen, setMenuOpen }) {
   const [activeSection, setActiveSection] = useState('#home')
 
@@ -108,7 +120,7 @@ function Hero({ reduceMotion }) {
       </div>
       <motion.div className="hero-art-wrap" initial={reduceMotion ? false : { opacity: 0, scale: .97, x: 14 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: .8, delay: .18 }}>
         <div className="hero-art-glow" />
-        <div className="hero-art">
+        <div className="hero-art" onPointerMove={moveHeroSpotlight} onPointerLeave={resetHeroSpotlight}>
           <div className="art-topline"><span className="art-live"><span /> IDEAS IN MOTION</span><span className="art-index">RP / 2028</span></div>
           <div className="developer-visual" role="img" aria-label={profile.photo ? 'Ridhi Puri profile photograph with technology motifs' : 'Abstract luminous digital sphere surrounded by orbiting technology motifs'}>
             <div className="visual-grid" />
@@ -126,7 +138,7 @@ function Hero({ reduceMotion }) {
         </div>
       </motion.div>
       <a className="scroll-cue" href="#about"><span className="scroll-line" /> Scroll to explore <ChevronDown size={13} /></a>
-      <div className="hero-index">01 <span /> 06</div>
+      <div className="hero-index">01 <span /> 09</div>
     </section>
   )
 }

@@ -2,21 +2,21 @@
 
 :root {
   color-scheme: dark;
-  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --bg: #080a12;
-  --surface: #101423;
-  --surface-raised: #141a2b;
-  --surface-soft: #0d1220;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --bg: #08090d;
+  --surface: #11131b;
+  --surface-raised: #171923;
+  --surface-soft: #0d1018;
   --text: #f8fafc;
   --text-soft: #a1a1aa;
   --text-faint: #7d8493;
   --line: rgba(199, 207, 232, .12);
   --line-strong: rgba(199, 207, 232, .21);
-  --purple: #8b5cf6;
-  --blue: #6366f1;
-  --mint: #38bdf8;
+  --purple: #9b6bff;
+  --blue: #4f78ff;
+  --mint: #66ddf2;
   --pink: #e0a6ff;
-  --font-display: "Space Grotesk", "Manrope", sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
   --page-width: 1216px;
 }
 
@@ -38,7 +38,7 @@
 }
 
 html { scroll-padding-top: 92px; }
-body { min-width: 320px; font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.7; }
+body { min-width: 320px; font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.7; }
 .app-shell { background: var(--bg); }
 .app-shell::before {
   opacity: .19;

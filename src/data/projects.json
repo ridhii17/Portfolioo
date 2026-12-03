@@ -2,7 +2,7 @@
   {
     "number": "01",
     "name": "To-Do List",
-    "description": "A task management app for bringing structure to everyday work, with priorities, subtasks, filters, and export options.",
+    "description": "A responsive task manager with subtasks, priorities, due dates, filters, a mini calendar, and document export.",
     "tags": ["HTML", "CSS", "JavaScript"],
     "kind": "tasks",
     "repository": "https://github.com/ridhii17/To-Do-List"
@@ -19,17 +19,21 @@
   {
     "number": "03",
     "name": "AI Image Generator",
-    "description": "An image-generation interface exploring prompt-led creativity, visual styles, and responsive formats.",
+    "description": "A prompt-driven image generator with style and aspect-ratio controls, image generation requests, and downloads.",
     "tags": ["HTML", "CSS", "JavaScript", "Fetch API"],
     "kind": "image",
+    "previewImage": "/projects/ai-image-generator.png",
+    "previewAlt": "AI Image Generator interface with prompt entry, style controls, and an example generated landscape.",
     "repository": "https://github.com/ridhii17/AI---Image---Generator"
   },
   {
     "number": "04",
     "name": "3D Cube Game",
-    "description": "An interactive browser-based cube puzzle that brings 3D graphics and game interaction together.",
+    "description": "A Three.js cube puzzle with an interactive 3D cube, a timer, play statistics, and customization options.",
     "tags": ["Three.js", "JavaScript", "HTML", "CSS"],
     "kind": "cube",
+    "previewImage": "/projects/3d-cube-game.png",
+    "previewAlt": "Screenshot of the browser-based 3D cube puzzle game.",
     "repository": "https://github.com/ridhii17/3D-Cube-Game",
     "demo": "https://ridhii17.github.io/3D-Cube-Game/"
   }

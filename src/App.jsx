@@ -81,7 +81,7 @@ function SectionHeading({ eyebrow, title, children, number }) {
 
 function Hero({ reduceMotion }) {
   const [interestIndex, setInterestIndex] = useState(0)
-  const rotatingInterests = ['Software Developer', 'Creative Problem Solver', 'AI Enthusiast', 'Technology Explorer']
+  const rotatingInterests = ['Creative Developer', 'CSE Student', 'AI Explorer']
   useEffect(() => {
     if (reduceMotion) return
     const timer = window.setInterval(() => setInterestIndex(index => (index + 1) % rotatingInterests.length), 2600)
@@ -95,21 +95,19 @@ function Hero({ reduceMotion }) {
         <motion.div className="availability-pill" initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
           <span className="availability-dot" /> Open to learning & opportunities
         </motion.div>
-        <motion.p className="hero-hello" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .08 }}>Hello, I’m</motion.p>
-        <motion.h1 id="hero-title" initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .12 }}>
-          Ridhi <span className="gradient-text">Puri</span><span className="hero-period">.</span>
+        <motion.p className="hero-hello" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .08 }}>HELLO, I’M RIDHI.</motion.p>
+        <motion.h1 id="hero-title" initial={reduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .9, delay: .12 }}>
+          <span>RIDHI</span><span className="gradient-text">PURI<span className="hero-period">.</span></span>
         </motion.h1>
-        <motion.div className="hero-role" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>
-          <span className="role-line" /> Computer Science Engineering Student <span className="role-separator">/</span> Aspiring Software Developer
+        <motion.div className="hero-role" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .3 }}>
+          <span className="role-line" /><motion.span key={rotatingInterests[interestIndex]} className="hero-role-current" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>{rotatingInterests[interestIndex]}</motion.span><span className="role-separator">/</span><span>CSE · AI · WEB</span>
         </motion.div>
         <motion.p className="hero-tagline" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .32 }}>
-          Turning ideas into meaningful digital experiences through <span>code, creativity,</span> and continuous learning.
+          Turning curiosity into <span>code</span> and ideas into <span>experiences.</span>
         </motion.p>
-        <div className="hero-interest"><span>ALWAYS CURIOUS ABOUT</span><motion.span key={rotatingInterests[interestIndex]} initial={reduceMotion ? false : { opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .32 }}>{rotatingInterests[interestIndex]}</motion.span><i aria-hidden="true">✳</i></div>
         <motion.div className="hero-buttons" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .42 }}>
           <a className="button button-primary" href="#projects">Explore my work <ArrowRight size={16} /></a>
-          <a className="button button-outline" href="/Ridhi-Puri-Resume.pdf" download>Download résumé <Download size={14} /></a>
-          <a className="button button-ghost" href="#contact">Let’s connect <ArrowUpRight size={16} /></a>
+          <a className="button button-outline" href="#contact">Let’s connect <ArrowUpRight size={16} /></a>
         </motion.div>
         <motion.div className="hero-social-row" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>
           <span>Find me on</span>
@@ -121,20 +119,22 @@ function Hero({ reduceMotion }) {
       <motion.div className="hero-art-wrap" initial={reduceMotion ? false : { opacity: 0, scale: .97, x: 14 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: .8, delay: .18 }}>
         <div className="hero-art-glow" />
         <div className="hero-art" onPointerMove={moveHeroSpotlight} onPointerLeave={resetHeroSpotlight}>
-          <div className="art-topline"><span className="art-live"><span /> IDEAS IN MOTION</span><span className="art-index">RP / 2028</span></div>
-          <div className="developer-visual" role="img" aria-label={profile.photo ? 'Ridhi Puri profile photograph with technology motifs' : 'Abstract luminous digital sphere surrounded by orbiting technology motifs'}>
+          <div className="art-topline"><span className="art-live"><span /> DIGITAL FORM / 001</span><span className="art-index">CSE · 2028</span></div>
+          <div className="developer-visual" role="img" aria-label={profile.photo ? 'Ridhi Puri profile photograph in a digital composition' : 'Abstract crystalline form with animated orbital ribbons and technology symbols'}>
             <div className="visual-grid" />
             <div className="visual-orbit visual-orbit-one" /><div className="visual-orbit visual-orbit-two" />
+            <div className="energy-ribbon energy-ribbon-one" /><div className="energy-ribbon energy-ribbon-two" /><div className="energy-ribbon energy-ribbon-three" />
             {profile.photo
               ? <div className="visual-photo"><img src={profile.photo} alt="" /></div>
-              : <div className="visual-sphere"><span className="sphere-core" /><span className="sphere-highlight" /><span className="sphere-contour" /></div>}
+              : <div className="sculpture-object"><span className="sculpture-light" /><span className="sculpture-facet facet-one" /><span className="sculpture-facet facet-two" /><span className="sculpture-cut" /></div>}
+            <span className="visual-particle particle-one" /><span className="visual-particle particle-two" /><span className="visual-particle particle-three" /><span className="visual-particle particle-four" /><span className="visual-particle particle-five" />
             <span className="orbit-node orbit-node-code"><Code2 size={17} /></span>
             <span className="orbit-node orbit-node-spark"><Sparkles size={15} /></span>
             <span className="orbit-node orbit-node-atom"><Atom size={18} /></span>
             <div className="hero-float-card code-float"><span className="float-caption">A THOUGHT, THEN A BUILD</span><code><b>const</b> ideas = <em>build</em>();</code><span className="code-cursor" /></div>
             <div className="hero-float-card stack-float"><span className="stack-float-mark"><Layers3 size={16} /></span><span><b>Curiosity</b><small>always in the stack</small></span><ArrowUpRight size={15} /></div>
           </div>
-          <div className="art-footline"><span>COMPUTER SCIENCE</span><span className="art-cross">✳</span><span>CREATIVE BY NATURE</span></div>
+          <div className="art-footline"><span>IDEA → INTERACTION</span><span className="art-cross">✳</span><span>FORM / FUNCTION</span></div>
         </div>
       </motion.div>
       <a className="scroll-cue" href="#about"><span className="scroll-line" /> Scroll to explore <ChevronDown size={13} /></a>
@@ -145,51 +145,64 @@ function Hero({ reduceMotion }) {
 
 function About() {
   const cards = [
-    { icon: <GraduationCap size={18} />, label: 'Education', value: 'B.Tech · Computer Science' },
-    { icon: <Layers3 size={18} />, label: 'College', value: 'BBSBEC' },
-    { icon: <Compass size={18} />, label: 'Graduating', value: 'Class of 2028' },
-    { icon: <Code2 size={18} />, label: 'Current focus', value: 'Software & AI' },
+    { icon: <GraduationCap size={17} />, label: 'Education', value: 'B.Tech · CSE' },
+    { icon: <Layers3 size={17} />, label: 'College', value: 'Baba Banda Singh Bahadur Engineering College' },
+    { icon: <Compass size={17} />, label: 'Graduation', value: 'Expected 2028' },
+    { icon: <Code2 size={17} />, label: 'Curiosity', value: 'Software · AI · Games' },
   ]
   return (
     <section className="section-shell about-section" id="about">
-      <Reveal><SectionHeading number="01" eyebrow="A little about me" title={<>Curious by nature.<br /><span>Builder by choice.</span></>}>
-        A computer science student finding my way through the world of software, one project and one new idea at a time.
-      </SectionHeading></Reveal>
-      <div className="about-grid">
-        <Reveal className="about-copy">
+      <div className="about-header">
+        <Reveal className="about-headline">
+          <div className="section-kicker"><span>01</span><span className="kicker-rule" />A LITTLE ABOUT ME</div>
+          <h2>CURIOUS BY<br /><span>NATURE.</span></h2>
+          <h2 className="about-headline-second">BUILDER BY<br /><span>CHOICE.</span></h2>
+        </Reveal>
+        <Reveal className="about-side-note" delay={120}>
+          <span className="about-monogram">RP<span>·</span></span>
+          <p>Learning in public.<br />Building with intent.</p>
+          <span className="about-note-index">STUDENT / MAKER / EXPLORER</span>
+        </Reveal>
+      </div>
+      <div className="about-editorial-grid">
+        <Reveal className="about-biography">
+          <span className="about-rail-label">01 — THE PERSON</span>
           <p className="about-lead">I am <strong>Ridhi Puri</strong>, a B.Tech Computer Science and Engineering student at Baba Banda Singh Bahadur Engineering College, graduating in 2028.</p>
           <p>I am passionate about software development, AI, web technologies, game development and creating useful digital experiences.</p>
           <p>I enjoy solving problems with code, exploring emerging technologies and turning ideas into interactive applications.</p>
           <div className="about-signature">Ridhi <span>✳</span></div>
         </Reveal>
-        <div className="about-side">
-          <Reveal className="info-grid">
-            {cards.map(card => <article className="info-card" key={card.label}><span className="info-icon">{card.icon}</span><span className="info-label">{card.label}</span><strong>{card.value}</strong><span className="card-glint" /></article>)}
-          </Reveal>
-          <Reveal className="interest-card" delay={100}>
-            <div className="interest-heading"><span>WHAT SPARKS MY CURIOSITY</span><ArrowDownRight size={16} /></div>
-            <div className="interest-list">{focusAreas.map((area, i) => <span key={area}><i>{String(i + 1).padStart(2, '0')}</i>{area}</span>)}</div>
-          </Reveal>
-        </div>
+        <Reveal className="about-facts" delay={70}>
+          {cards.map((card, i) => <article className="about-fact" key={card.label}><span className="fact-index">0{i + 1}</span><span className="fact-icon">{card.icon}</span><div><span>{card.label}</span><strong>{card.value}</strong></div><ArrowUpRight size={15} /></article>)}
+        </Reveal>
+        <Reveal className="about-curiosity" delay={140}>
+          <div className="curiosity-topline"><span>02 — CURIOSITY MAP</span><ArrowDownRight size={18} /></div>
+          <h3>Always looking<br />a little further.</h3>
+          <div className="curiosity-orbit" aria-hidden="true"><span>MAKE</span><i /><b>✳</b></div>
+          <div className="about-interest-list">{focusAreas.map((area, i) => <span key={area}><i>{String(i + 1).padStart(2, '0')}</i>{area}</span>)}</div>
+        </Reveal>
       </div>
     </section>
   )
 }
 
 function Skills() {
-  const groups = [
-    { title: 'Programming', caption: 'Languages I use to think in code', items: skills.filter(x => x.category === 'Programming'), icon: <Code2 size={17} /> },
-    { title: 'Frontend', caption: 'Crafting clear, responsive interfaces', items: skills.filter(x => x.category === 'Frontend'), icon: <Layers3 size={17} /> },
-    { title: 'Backend', caption: 'Building beyond the browser', items: skills.filter(x => x.category === 'Backend'), icon: <BriefcaseBusiness size={17} /> },
-    { title: 'Tools & technologies', caption: 'Part of my everyday toolkit', items: skills.filter(x => x.category === 'Tools'), icon: <Compass size={17} /> },
-  ]
   return (
     <section className="section-shell skills-section" id="skills">
       <Reveal><SectionHeading number="02" eyebrow="My current toolkit" title={<>Skills in progress<span className="heading-dot">.</span></>}>
-        The tools I’ve learned so far. This list grows as I do.
+        A growing toolkit for turning an idea into something people can use.
       </SectionHeading></Reveal>
-      <div className="skills-grid">{groups.map((group, i) => <Reveal key={group.title} delay={i * 50} className="skill-group"><div className="skill-group-top"><span className="skill-group-icon">{group.icon}</span><span className="skill-count">{String(group.items.length).padStart(2, '0')} TOOLS</span></div><h3>{group.title}</h3><p>{group.caption}</p><div className="skill-chip-list">{group.items.map(item => <span className={`skill-chip skill-chip-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} key={item.name}><i aria-hidden="true">{skillMarks[item.name] || item.mark}</i>{item.name}</span>)}</div></Reveal>)}</div>
-      <Reveal className="skills-note"><Sparkles size={15} /><span>Learning is ongoing. I only list technologies I’ve actually worked with.</span><a href="#contact">Suggest something to learn <ArrowRight size={14} /></a></Reveal>
+      <div className="skill-wall">
+        <Reveal className="skill-wall-aside">
+          <span className="skill-wall-index">TOOLS / 10</span>
+          <h3>Made of<br /><span>many layers.</span></h3>
+          <p>Languages, frameworks and tools I’m learning through hands-on work. No scores — just what I’ve used so far.</p>
+          <a href="#projects">See them in use <ArrowRight size={15} /></a>
+          <span className="skill-wall-orbit" aria-hidden="true"><i /><b /></span>
+        </Reveal>
+        <div className="skill-wall-grid">{skills.map((item, i) => <Reveal key={item.name} delay={i * 35} className={`skill-tile skill-tile-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><span className="skill-tile-index">{String(i + 1).padStart(2, '0')}</span><span className="skill-logo" aria-hidden="true">{skillMarks[item.name] || item.mark}</span><strong>{item.name}</strong><small>{item.category}</small><span className="tile-glow" /></Reveal>)}</div>
+      </div>
+      <Reveal className="skills-note"><Sparkles size={15} /><span>The list grows as I do. I only include technologies I’ve actually worked with.</span><a href="#contact">Suggest something to learn <ArrowRight size={14} /></a></Reveal>
     </section>
   )
 }
@@ -208,12 +221,14 @@ function ProjectPreview({ kind }) {
 }
 
 function Projects() {
+  const showcaseProjects = [...projects].sort((a, b) => Number(Boolean(b.previewImage)) - Number(Boolean(a.previewImage)))
+
   return (
     <section className="section-shell projects-section" id="projects">
       <Reveal><SectionHeading number="03" eyebrow="A few things I’ve made" title={<>Selected work.<br /><span>Built with curiosity.</span></>}>
         Real projects, shaped by curiosity and the lessons that come from building.
       </SectionHeading></Reveal>
-      <div className="projects-grid">{projects.map((project, i) => <Reveal key={project.number} delay={i * 65} className={`project-card project-card-${i + 1}`}><div className={`project-art project-art-${project.kind}`}><ProjectPreview kind={project.kind} /><span className="project-index">{project.number}</span><span className="preview-note"><Sparkles size={12} /> VISUAL STUDY</span></div><div className="project-body"><div className="project-title-row"><div><span className="project-eyebrow">PROJECT {project.number}</span><h3>{project.name}</h3></div><a className="project-link-icon" href={project.repository} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} repository`}><ArrowUpRight size={19} /></a></div><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.repository} target="_blank" rel="noreferrer"><Github size={15} /> View repository <ArrowUpRight size={14} /></a>{project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="demo-link">Live demo <ExternalLink size={13} /></a>}</div></div></Reveal>)}</div>
+      <div className="projects-grid">{showcaseProjects.map((project, i) => <Reveal key={project.number} delay={i * 65} className={`project-card project-card-${i + 1}`}><div className={`project-art project-art-${project.kind}`}>{project.previewImage ? <img className="project-capture" src={project.previewImage} alt={project.previewAlt} loading="lazy" decoding="async" /> : <ProjectPreview kind={project.kind} />}<span className="project-index">{String(i + 1).padStart(2, '0')}</span><span className="preview-note"><Sparkles size={12} /> {project.previewImage ? 'REPOSITORY CAPTURE' : 'VISUAL STUDY'}</span></div><div className="project-body"><div className="project-title-row"><div><span className="project-eyebrow">PROJECT {String(i + 1).padStart(2, '0')}</span><h3>{project.name}</h3></div><a className="project-link-icon" href={project.repository} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} repository`}><ArrowUpRight size={19} /></a></div><p>{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.repository} target="_blank" rel="noreferrer"><Github size={15} /> View repository <ArrowUpRight size={14} /></a>{project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="demo-link">Live demo <ExternalLink size={13} /></a>}</div></div></Reveal>)}</div>
       <Reveal className="projects-foot"><span>MORE EXPERIMENTS, MORE LESSONS.</span><a href={profile.github} target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={14} /></a></Reveal>
     </section>
   )

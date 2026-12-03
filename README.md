@@ -24,6 +24,7 @@ npm run preview
 - **Projects:** Edit `src/data/projects.json`. Add the real repository URL, a verified description, tags, and a `demo` URL only when there is a live demo.
 - **Skills:** Edit `src/data/skills.json`. Use the existing categories `Programming`, `Frontend`, `Backend`, and `Tools`.
 - **Profile and links:** Edit `src/data/profile.json` to change the bio, email, education details, GitHub, or LinkedIn URLs. The coding profile card reads public GitHub details from the GitHub API when it is reachable; unavailable stats stay blank.
+- **GitHub repositories:** The coding section reads live language and star data for the four featured repositories from GitHub's public API. The displayed projects and descriptions remain editable in `src/data/projects.json`.
 - **Coursework, interests, and sections:** Update the content in `src/App.jsx` and `src/data/portfolio.js`.
 
 ## Résumé
@@ -35,6 +36,8 @@ npm run generate:resume
 ```
 
 The PDF includes only the information currently supplied. Add the actual CGPA in `src/data/profile.json` when ready, then regenerate it. There is no phone number, location, experience, or achievement invented in the résumé.
+
+To use your own finalized résumé instead, replace `public/Ridhi-Puri-Resume.pdf` with your PDF using that filename. The download buttons already point to it. If you later run the generator, it will recreate the generated version from the data files.
 
 ## Contact form
 

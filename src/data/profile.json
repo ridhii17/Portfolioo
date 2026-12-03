@@ -1,0 +1,18 @@
+{
+  "name": "Ridhi Puri",
+  "initials": "RP",
+  "photo": "",
+  "email": "ridhipuri23@gmail.com",
+  "title": "Computer Science Engineering Student",
+  "subtitle": "Aspiring Software Developer",
+  "tagline": "Turning ideas into meaningful digital experiences through code, creativity, and continuous learning.",
+  "github": "https://github.com/ridhii17",
+  "linkedin": "https://www.linkedin.com/in/ridhii17/",
+  "education": {
+    "degree": "Bachelor of Technology",
+    "branch": "Computer Science and Engineering",
+    "institution": "Baba Banda Singh Bahadur Engineering College",
+    "graduation": "2028",
+    "cgpa": ""
+  }
+}

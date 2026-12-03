@@ -1,0 +1,36 @@
+[
+  {
+    "number": "01",
+    "name": "To-Do List",
+    "description": "A task management app for bringing structure to everyday work, with priorities, subtasks, filters, and export options.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "kind": "tasks",
+    "repository": "https://github.com/ridhii17/To-Do-List"
+  },
+  {
+    "number": "02",
+    "name": "Personal Portfolio",
+    "description": "A personal website to share my work, interests, and growth as I explore software development.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "kind": "portfolio",
+    "repository": "https://github.com/ridhii17/Portfolio",
+    "demo": "https://ridhii17.github.io/Portfolio/"
+  },
+  {
+    "number": "03",
+    "name": "AI Image Generator",
+    "description": "An image-generation interface exploring prompt-led creativity, visual styles, and responsive formats.",
+    "tags": ["HTML", "CSS", "JavaScript", "Fetch API"],
+    "kind": "image",
+    "repository": "https://github.com/ridhii17/AI---Image---Generator"
+  },
+  {
+    "number": "04",
+    "name": "3D Cube Game",
+    "description": "An interactive browser-based cube puzzle that brings 3D graphics and game interaction together.",
+    "tags": ["Three.js", "JavaScript", "HTML", "CSS"],
+    "kind": "cube",
+    "repository": "https://github.com/ridhii17/3D-Cube-Game",
+    "demo": "https://ridhii17.github.io/3D-Cube-Game/"
+  }
+]

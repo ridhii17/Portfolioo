@@ -1,0 +1,12 @@
+[
+  { "name": "JavaScript", "category": "Programming", "mark": "JS" },
+  { "name": "Python", "category": "Programming", "mark": "Py" },
+  { "name": "HTML", "category": "Frontend", "mark": "5" },
+  { "name": "CSS", "category": "Frontend", "mark": "3" },
+  { "name": "React", "category": "Frontend", "mark": "R" },
+  { "name": "Node.js", "category": "Backend", "mark": "N" },
+  { "name": "Git", "category": "Tools", "mark": "⌘" },
+  { "name": "GitHub", "category": "Tools", "mark": "GH" },
+  { "name": "VS Code", "category": "Tools", "mark": "<>" },
+  { "name": "Figma", "category": "Tools", "mark": "F" }
+]

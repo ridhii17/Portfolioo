@@ -3,12 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, AtSign, BriefcaseBusiness,
   Check, ChevronDown, Code2, Compass, Download, ExternalLink, Github, GraduationCap,
-  Layers3, Linkedin, Mail, Menu, Moon, MoveUpRight, Sparkles, Sun, X,
+  Layers3, Linkedin, Menu, Moon, Sparkles, Sun, X,
 } from 'lucide-react'
 import Reveal from './components/Reveal.jsx'
 import { focusAreas, navigation, profile, projects, skills } from './data/portfolio.js'
-
-const interests = ['building for the web', 'exploring AI', 'solving problems', 'learning by making']
 
 function SocialLink({ href, label, children, className = '' }) {
   return <a className={className} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} aria-label={label}>{children}</a>
@@ -85,7 +83,7 @@ function Hero({ reduceMotion }) {
           <div className="art-topline"><span className="art-live"><span /> IN THE MAKING</span><span className="art-index">01 / 04</span></div>
           <div className="portrait-stage" aria-label="Profile image placeholder. Replace with your portrait in public/profile.jpg.">
             <div className="portrait-ring ring-one" /><div className="portrait-ring ring-two" />
-            <div className="portrait-disc"><span>RP</span><i className="portrait-spark spark-a">✳</i><i className="portrait-spark spark-b">✳</i></div>
+            <div className="portrait-disc">{profile.photo ? <img src={profile.photo} alt="Ridhi Puri" /> : <span>RP</span>}<i className="portrait-spark spark-a">✳</i><i className="portrait-spark spark-b">✳</i></div>
             <div className="portrait-caption"><span className="caption-dot" /> PROFILE IMAGE <span className="caption-edit">replace me</span></div>
           </div>
           <div className="art-footline"><span>CS STUDENT</span><span className="art-cross">✳</span><span>CREATIVE DEVELOPER</span></div>

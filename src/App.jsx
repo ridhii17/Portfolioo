@@ -285,5 +285,5 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  return <div className="app-shell"><a className="skip-link" href="#main-content">Skip to content</a><Header theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} menuOpen={menuOpen} setMenuOpen={setMenuOpen} /><main id="main-content"><Hero reduceMotion={reduceMotion} /><div className="section-divider" /><About /><Skills /><Projects /><Education /><Experience /><CodingJourney /><Recognition /><Contact /></main><Footer /></div>
+  return <div className="app-shell min-h-screen antialiased"><a className="skip-link" href="#main-content">Skip to content</a><Header theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} menuOpen={menuOpen} setMenuOpen={setMenuOpen} /><main id="main-content"><Hero reduceMotion={reduceMotion} /><div className="section-divider" /><About /><Skills /><Projects /><Education /><Experience /><CodingJourney /><Recognition /><Contact /></main><Footer /></div>
 }

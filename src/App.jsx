@@ -264,19 +264,26 @@ function CodingJourney() {
   const [githubRepos, setGithubRepos] = useState([])
   const [repoStatus, setRepoStatus] = useState('loading')
   useEffect(() => {
-    const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 5000)
-    fetch('https://api.github.com/users/ridhii17', { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } })
+    const profileController = new AbortController()
+    const reposController = new AbortController()
+    const profileTimeout = window.setTimeout(() => profileController.abort(), 5000)
+    const reposTimeout = window.setTimeout(() => reposController.abort(), 5000)
+    fetch('https://api.github.com/users/ridhii17', { signal: profileController.signal, headers: { Accept: 'application/vnd.github+json' } })
       .then(response => { if (!response.ok) throw new Error('Profile unavailable'); return response.json() })
       .then(data => { setGithub(data); setApiStatus('ready') })
       .catch(() => setApiStatus('offline'))
-      .finally(() => window.clearTimeout(timeout))
-    fetch('https://api.github.com/users/ridhii17/repos?sort=updated&per_page=100', { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } })
+      .finally(() => window.clearTimeout(profileTimeout))
+    fetch('https://api.github.com/users/ridhii17/repos?sort=updated&per_page=100', { signal: reposController.signal, headers: { Accept: 'application/vnd.github+json' } })
       .then(response => { if (!response.ok) throw new Error('Repositories unavailable'); return response.json() })
       .then(data => { setGithubRepos(data); setRepoStatus('ready') })
       .catch(() => setRepoStatus('offline'))
-      .finally(() => window.clearTimeout(timeout))
-    return () => { window.clearTimeout(timeout); controller.abort() }
+      .finally(() => window.clearTimeout(reposTimeout))
+    return () => {
+      window.clearTimeout(profileTimeout)
+      window.clearTimeout(reposTimeout)
+      profileController.abort()
+      reposController.abort()
+    }
   }, [])
   const reposByName = new Map(githubRepos.map(repo => [repo.name, repo]))
   return (

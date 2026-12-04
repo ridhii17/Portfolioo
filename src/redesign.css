@@ -826,9 +826,10 @@ body { background: var(--bg); font-family: "Inter", ui-sans-serif, system-ui, sa
   .hero { padding-top: 48px; padding-bottom: 80px; }
   .hero h1 { font-size: clamp(78px, 19vw, 105px); }
   .hero-hello { margin-top: 26px; font-size: 9px; }
-  .hero-role { flex-wrap: wrap; gap: 8px; margin-top: 23px; font-size: 13px; }
-  .hero-role-current { min-width: 143px; }
-  .hero-role > span:last-child { font-size: 8px; }
+  .hero-role { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 8px 10px; margin-top: 23px; font-size: 13px; }
+  .hero-role-current { min-width: 0; }
+  .hero-role .role-separator { display: none; }
+  .hero-role > span:last-child { grid-column: 2; font-size: 8px; }
   .hero-tagline { font-size: 15px; }
   .hero-art-wrap { width: 100%; }
   .hero-art { padding: 17px 8px; }
@@ -905,3 +906,5 @@ body { background: var(--bg); font-family: "Inter", ui-sans-serif, system-ui, sa
 :root[data-theme="light"] .hero-social-row > a { color: #272d3e; }
 :root[data-theme="light"] .art-topline, :root[data-theme="light"] .art-footline { color: #555e72; }
 :root[data-theme="light"] .art-index { color: #414a60; }
+:root[data-theme="light"] .hero h1 .gradient-text { background-image: linear-gradient(105deg, #7650c8 0%, #6146be 48%, #356abf 100%); }
+:root[data-theme="light"] .hero-buttons .button-outline { color: #242b3d; border-color: rgba(35,43,66,.18); background: rgba(255,255,255,.82); }
